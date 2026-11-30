@@ -31,6 +31,41 @@ mapa = [["llanura", "llanura", "llanura", "llanura",  "bosque",  "montañas", "c
 y_len = len(mapa)-1
 x_len = len(mapa[0])-1
 
+biomas={
+    "llanura" : {
+        "t" : "LLANURA",
+        "e" : True},
+    "bosque" : {
+        "t" : "MADERA",
+        "e" : True},
+    "campo" : {
+        "t" : "CAMPO",
+        "e" : False},
+    "puente" : {
+        "t" : "PUENTE",
+        "e" : True},
+    "pueblo" : {
+        "t" : "CENTRO PUEBLO",
+        "e" : False},
+    "tienda" : {
+        "t" : "TIENDA",
+        "e" : False},
+    "alcaldia" : {
+        "t" : "TLAHUAC",
+        "e" : False},
+    "cueva" : {
+        "t" : "CUEVA",
+        "e" : False},
+    "montaña" : {
+        "t" : "MONTAÑA",
+        "e" : True},
+    "colina" : {
+        "t" : "COLINA",
+        "e" : True}
+}
+
+current_title =  mapa[x][y]
+print(current_title)
 
 def clear():
     subprocess.run("clear")
@@ -102,12 +137,19 @@ while run:
 
                 if len(load_list) == 9 :
                     nombre = load_list[0][:-1]
-                    Vida = int(load_list[1][:-1])
                     Atk = int(load_list[2][:-1])
                     pot = int(load_list[3][:-1])
+                    Vida = int(load_list[1][:-1])
+                    elix = int(load_list[4][:-1])
+                    oro = int(load_list[5][:-1])
+                    x = int(load_list[6][:-1])
+                    y = int(load_list[7][:-1])
+                    key = bool(load_list[8][:-1])
                     clear()
                     print("La aventura continua "+ nombre +"!")
                     print("HP = ", Vida)
+                    print("Elixir = ", elix)
+                    print("Oro = ", oro)
                     input("> ")
                     menu = False
                     juego = True

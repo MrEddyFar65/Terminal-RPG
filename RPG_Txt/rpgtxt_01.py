@@ -13,6 +13,7 @@ key = False
 #i = 0
 
 Vida = 50
+VidMax = Vida
 Atk = 4
 pot = 1
 elix = 0
@@ -63,9 +64,6 @@ biomas={
         "t" : "COLINA",
         "e" : True}
 }
-
-current_title =  mapa[x][y]
-print(current_title)
 
 def clear():
     subprocess.run("clear")
@@ -171,10 +169,21 @@ while run:
     while juego:
         
         guardar()
-
         clear()
         draw()
-        print("presiona '0' para continuar")
+        print("Ubicación: " + biomas[mapa[y][x]]["t"])
+        draw()
+        print("Vida: " + str(Vida) + "/" + str(VidMax))
+        print("Ataque: " + str(Atk))
+        print("Pociones: " + str(pot))
+        print("Elixir: " + str(elix))
+        print("Oro: " + str(oro))
+        draw()
+        print("Presiona '0' para Salir y Guardar")
+
+        """Textro opcional para salida de partida"""
+        #print("Presiona '0' para Salir y Guardar \nO escribe 'quit' para Salir sin Guardar")
+        
         draw()
         dest= input("# ")
         
@@ -182,5 +191,15 @@ while run:
             juego = False
             menu = True
             guardar()
+        
+        #Forzar salida del juego sin guardar
+        elif dest == "quit":
+            """Nota_01: Si juego != False se queda en el menu 'Presiona 0 para salir y Guardar' 
+            aunque run = False"""
+            juego = False
+            #menu = False
+            run = False
+            clear()
+
 
 

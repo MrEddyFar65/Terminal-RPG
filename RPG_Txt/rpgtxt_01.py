@@ -22,7 +22,7 @@ x=0
 y=0
 
         #  x = 0      x = 1     x = 2       x = 3      x = 4      x = 5       x = 6
-mapa = [["llanura", "llanura", "llanura", "llanura",  "bosque",  "montañas", "cueva"],   # y = 0
+mapa = [["llanura", "llanura", "llanura", "llanura",  "bosque",  "montaña", "cueva"],   # y = 0
         ["bosque",  "bosque",  "bosque",  "bosque",   "bosque",  "colina",   "montaña"], # y = 1
         ["bosque",  "campo",   "puente",  "llanura",  "colina",  "bosque",   "colina"],  # y = 2
         ["llanura", "campaña", "pueblo",  "alcaldia", "llanura", "colina",   "montaña"], # y = 3
@@ -48,8 +48,8 @@ biomas={
     "pueblo" : {
         "t" : "CENTRO PUEBLO",
         "e" : False},
-    "tienda" : {
-        "t" : "TIENDA",
+    "campaña" : {
+        "t" : "CAMPAÑA",
         "e" : False},
     "alcaldia" : {
         "t" : "TLAHUAC",
@@ -64,6 +64,10 @@ biomas={
         "t" : "COLINA",
         "e" : True}
 }
+
+enemy_list = ["Chaca", "Morenista", "Perro"]
+
+
 
 def clear():
     subprocess.run("clear")
@@ -178,9 +182,13 @@ while run:
         print("Pociones: " + str(pot))
         print("Elixir: " + str(elix))
         print("Oro: " + str(oro))
+        print("COORD: ", x, y)
         draw()
         print("Presiona '0' para Salir y Guardar")
-
+        print("1 - Norte")
+        print("2 - Este")
+        print("3 - Sur")
+        print("4 - Oeste")
         """Textro opcional para salida de partida"""
         #print("Presiona '0' para Salir y Guardar \nO escribe 'quit' para Salir sin Guardar")
         
@@ -191,7 +199,18 @@ while run:
             juego = False
             menu = True
             guardar()
-        
+        elif dest == "1":
+            if y > 0 :
+                y -= 1
+        elif dest == "2":
+            if x < x_len:
+                x +=1
+        elif dest == "3":
+            if y <  y_len:
+                y +=1
+        elif dest == "4":
+            if x > 0:
+                x -=1
         #Forzar salida del juego sin guardar
         elif dest == "quit":
             """Nota_01: Si juego != False se queda en el menu 'Presiona 0 para salir y Guardar' 
@@ -200,6 +219,3 @@ while run:
             #menu = False
             run = False
             clear()
-
-
-

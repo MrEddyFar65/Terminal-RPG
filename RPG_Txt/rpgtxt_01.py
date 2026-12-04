@@ -2,19 +2,21 @@
 con algunos toques haciendo alucion a la cultura Mexicana
 Un "Dungeons and Tacos" :p"""
 
-import subprocess 
+import subprocess, random
 #Algunas variables booleanas globales
 run = True
 menu = True
 juego= False
 reglas = False
 key = False 
+pelea = False
+standing = True
 
 #i = 0
 
 Vida = 50
 VidMax = Vida
-Atk = 4
+Atk = 8
 pot = 1
 elix = 0
 oro = 0
@@ -67,7 +69,28 @@ biomas={
 
 enemy_list = ["Chaca", "Morenista", "Perro"]
 
-
+mobs = {
+    "Morenista" :{
+        "hp" :15,
+        "at":3,
+        "go":8
+    },
+    "Chaca" : {
+        "hp" : 35,
+        "at" : 5,
+        "go" : 8
+    },
+    "Perro":{
+        "hp" : 10,
+        "at" : 10,
+        "go" : 12
+    },
+    "Troca":{
+        "hp" : 100,
+        "at" : 8,
+        "go" : 100
+    }
+}
 
 def clear():
     subprocess.run("clear")
@@ -77,6 +100,47 @@ def draw():
 
 def bottom():
     print("0o--------------------------------------------------o0")
+
+def combate():
+    global pelea, juego, run, Vida, pot, elix, oro
+
+    enemigo = random.choice(enemy_list)
+    hp = mobs[enemigo]["hp"]
+    hpmax = hp
+    atk = mobs[enemigo]["at"]
+    g = mobs[enemigo]["go"]
+
+    while pelea:
+        clear()
+        draw()
+        print("Oh no! Aparecio un " + enemigo + "!")
+        draw()
+        print(enemigo + " Vida " + str(hp) + "/" + str(hpmax))
+        print(nombre + " Vida " + str(Vida)+ "/" + str(VidMax))
+        print("Pociones: " + str(pot))
+        print("Elixir: " + str(elix))
+        draw()
+        print("1 - Atacar")
+        if pot > 0:
+            print("2 - USAR POCION (30 VIDA)")
+        if elix > 0:
+            print("3 - USAR ELIXIR (50 VIDA)")
+        draw()
+
+        decision=input("> ")
+        if decision == "1":
+            hp -= Atk
+            print(nombre + " hizo " + str(Atk) + " de daño al wey de "+ enemigo + ".")
+            if hp > 0:
+                Vida -= atk
+                print(enemigo + " navajeo " + str(atk) + " de daño a " + nombre + ".")
+            
+            input("> ")
+        elif decision == 2:
+            pass
+        elif decision == 3:
+            pass
+
 
 #Funcion de Guardado del juego
 def guardar():
@@ -174,6 +238,13 @@ while run:
         
         guardar()
         clear()
+
+        if not standing:
+            if biomas[mapa[y][x]]["e"]:
+                if random.randint(0,100) <= 30:
+                    pelea = True
+                    combate()
+
         draw()
         print("Ubicación: " + biomas[mapa[y][x]]["t"])
         draw()
@@ -189,9 +260,9 @@ while run:
         print("2 - Este")
         print("3 - Sur")
         print("4 - Oeste")
+        
         """Textro opcional para salida de partida"""
         #print("Presiona '0' para Salir y Guardar \nO escribe 'quit' para Salir sin Guardar")
-        
         draw()
         dest= input("# ")
         
@@ -202,15 +273,19 @@ while run:
         elif dest == "1":
             if y > 0 :
                 y -= 1
+                standig = False
         elif dest == "2":
             if x < x_len:
                 x +=1
+                standing = False
         elif dest == "3":
             if y <  y_len:
                 y +=1
+                standing = False
         elif dest == "4":
             if x > 0:
                 x -=1
+                standig = False
         #Forzar salida del juego sin guardar
         elif dest == "quit":
             """Nota_01: Si juego != False se queda en el menu 'Presiona 0 para salir y Guardar' 

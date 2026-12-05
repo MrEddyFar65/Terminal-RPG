@@ -16,7 +16,7 @@ standing = True
 
 Vida = 50
 VidMax = Vida
-Atk = 8
+Atk = 4
 pot = 1
 elix = 0
 oro = 0
@@ -101,6 +101,14 @@ def draw():
 def bottom():
     print("0o--------------------------------------------------o0")
 
+def curacion(amount):
+    global Vida
+    if Vida+amount < VidMax:
+        Vida += amount
+    else:
+        Vida = VidMax
+    print(nombre + " te haz regenerado " + str(Vida) + " de vida!")
+
 def combate():
     global pelea, juego, run, Vida, pot, elix, oro
 
@@ -136,11 +144,50 @@ def combate():
                 print(enemigo + " navajeo " + str(atk) + " de daño a " + nombre + ".")
             
             input("> ")
-        elif decision == 2:
-            pass
-        elif decision == 3:
-            pass
+        elif decision == "2":
+            if pot > 0:
+                pot -=1
+                curacion(30)
+                Vida -= atk
+                print(enemigo + " navajeo " + str(atk) + " de daño a " + nombre + ".")
 
+            else:
+                print("No tienes pociones disponibles!")
+            input("> ")
+
+        elif decision == "3":
+            if elix > 0:
+                elix -=1
+                curacion(50)
+                Vida -= atk
+                print(enemigo + " navajeo " + str(atk) + " de daño a " + nombre + ".")
+            
+            else:
+                print("No tienes pociones disponibles!")
+            input("> ")
+            
+
+        if Vida <= 0:
+            print(enemigo + " ha matado a " + nombre + "..." )
+            draw()
+            pelea = False
+            juego = False
+            run = False
+            print("FIN DEL JUEGO")
+            input("> ")
+            clear()
+        if hp <= 0:
+            print(nombre + " ha derrotado ha " + enemigo + "!")
+            draw()
+            pelea = False
+            oro += g
+            print("Obtuviste "+ str(g) + " de oro!")
+
+            if random.randint(0,100) < 50:
+                pot += 1
+                print("Conseguiste 1 pocion!")
+                input("> ")
+                clear()
 
 #Funcion de Guardado del juego
 def guardar():
@@ -181,7 +228,7 @@ while run:
         if reglas:
             clear()
             bottom()
-            print("Soy el diosito creador de este juegazo parce malparido")
+            print("No hay reglas como tal, Disfruta el juego :)")
             bottom()
             reglas = False
             eleccion = " "
@@ -245,52 +292,79 @@ while run:
                     pelea = True
                     combate()
 
-        draw()
-        print("Ubicación: " + biomas[mapa[y][x]]["t"])
-        draw()
-        print("Vida: " + str(Vida) + "/" + str(VidMax))
-        print("Ataque: " + str(Atk))
-        print("Pociones: " + str(pot))
-        print("Elixir: " + str(elix))
-        print("Oro: " + str(oro))
-        print("COORD: ", x, y)
-        draw()
-        print("Presiona '0' para Salir y Guardar")
-        print("1 - Norte")
-        print("2 - Este")
-        print("3 - Sur")
-        print("4 - Oeste")
-        
-        """Textro opcional para salida de partida"""
-        #print("Presiona '0' para Salir y Guardar \nO escribe 'quit' para Salir sin Guardar")
-        draw()
-        dest= input("# ")
-        
-        if dest == "0":
-            juego = False
-            menu = True
-            guardar()
-        elif dest == "1":
-            if y > 0 :
-                y -= 1
-                standig = False
-        elif dest == "2":
+        if juego:
+            draw()
+            print("Ubicación: " + biomas[mapa[y][x]]["t"])
+            draw()
+            print("Vida: " + str(Vida) + "/" + str(VidMax))
+            print("Ataque: " + str(Atk))
+            print("Pociones: " + str(pot))
+            print("Elixir: " + str(elix))
+            print("Oro: " + str(oro))
+            print("COORD: ", x, y)
+            draw()
+            print("Presiona '0' para Salir y Guardar")
+            if  y > 0:
+                print("1 - Norte")
             if x < x_len:
-                x +=1
-                standing = False
-        elif dest == "3":
-            if y <  y_len:
-                y +=1
-                standing = False
-        elif dest == "4":
+                print("2 - Este")
+            if y < y_len:
+                print("3 - Sur")
             if x > 0:
-                x -=1
-                standig = False
-        #Forzar salida del juego sin guardar
-        elif dest == "quit":
-            """Nota_01: Si juego != False se queda en el menu 'Presiona 0 para salir y Guardar' 
-            aunque run = False"""
-            juego = False
-            #menu = False
-            run = False
-            clear()
+                print("4 - Oeste")
+            if pot > 0:
+                print("5 - USAR POCION (30HP)" )
+            if elix > 0:
+                print("6 - USAR ELIXIR (50HP)")
+            
+            """Textro opcional para salida de partida"""
+            #print("Presiona '0' para Salir y Guardar \nO escribe 'quit' para Salir sin Guardar")
+            draw()
+            dest= input("# ")
+            
+            if dest == "0":
+                juego = False
+                menu = True
+                guardar()
+            elif dest == "1":
+                if y > 0 :
+                    y -= 1
+                    standig = False
+            elif dest == "2":
+                if x < x_len:
+                    x +=1
+                    standing = False
+            elif dest == "3":
+                if y <  y_len:
+                    y +=1
+                    standing = False
+            elif dest == "4":
+                if x > 0:
+                    x -=1
+                    standig = False
+            elif dest == "5":
+                if pot > 0:
+                    pot -=1
+                    curacion(30)
+                else:
+                    print("No tienes pociones disponibles!")
+                input("> ")
+                standing = True
+            elif dest == "6":
+                if elix > 0:
+                    elix -=1
+                    curacion(50)        
+                else:
+                    print("No tienes pociones disponibles!")
+                input("> ")
+                standing = True
+            #Forzar salida del juego sin guardar
+            elif dest == "quit":
+                """Nota_01: Si juego != False se queda en el menu 'Presiona 0 para salir y Guardar' 
+                aunque run = False"""
+                juego = False
+                #menu = False
+                run = False
+                clear()
+            else:
+                standing = True
